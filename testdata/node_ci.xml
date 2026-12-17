@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" failures="1" errors="1" time="0.132">
+  <testsuite name="node_ci" tests="6" failures="1" errors="1" skipped="2" time="0.132">
+    <testcase name="test-crypto-randomBytes" classname="async-hooks" time="0.002551"></testcase>
+    <testcase name="test-http-foo" classname="parallel" time="0.003272"></testcase>
+    <testcase name="test-http-same-map" classname="parallel" time="0.004339">
+      <error message="parallel/test-http-same-map" type="crashed">---
+duration_ms: 4.339
+severity: crashed
+exitcode: -6
+stack: |-
+  DebugPrint: 0xe1d05f8a219: [JS_OBJECT_TYPE]
+   - map: 0x14e5844ec739 &lt;Map(HOLEY_ELEMENTS)&gt; [FastProperties]
+   - prototype: 0x0e1d05f958c1 &lt;Object map = 0x14e5844e9e51&gt;
+...</error>
+    </testcase>
+    <testcase name="test-watch-mode-inspect" classname="sequential" time="0.000563">
+      <skipped message="TODO: Fix flaky test"></skipped>
+    </testcase>
+    <testcase name="test-util-debug" classname="sequential" time="0.000000">
+      <skipped message="not supported on this platform"></skipped>
+    </testcase>
+    <testcase name="test-fail" classname="parallel" time="0.120980">
+      <failure message="parallel/test-fail" type="fail">---
+duration_ms: 120.98
+severity: fail
+exitcode: 1
+stack: |-
+  AssertionError [ERR_ASSERTION]: boom
+      at Object.&lt;anonymous&gt; (/test/parallel/test-fail.js:3:1)
+...</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

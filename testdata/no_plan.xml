@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="1" errors="1" time="0.000">
+  <testsuite name="no_plan" tests="3" failures="1" errors="1" skipped="0" time="0.000">
+    <testcase name="1 - a" classname="no_plan" time="0.000000"></testcase>
+    <testcase name="2 - b" classname="no_plan" time="0.000000">
+      <failure message="b" type="fail"></failure>
+    </testcase>
+    <testcase name="plan" classname="no_plan" time="0.000000">
+      <error message="no plan" type="plan"></error>
+    </testcase>
+  </testsuite>
+</testsuites>

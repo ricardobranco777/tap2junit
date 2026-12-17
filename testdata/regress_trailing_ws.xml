@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="0" errors="0" time="0.000">
+  <testsuite name="regress_trailing_ws" tests="3" failures="0" errors="0" skipped="0" time="0.000">
+    <testcase name="1 - Hello" classname="regress_trailing_ws" time="0.000000"></testcase>
+    <testcase name="2" classname="regress_trailing_ws" time="0.000000"></testcase>
+    <testcase name="3 - Hello" classname="regress_trailing_ws" time="0.000000"></testcase>
+  </testsuite>
+</testsuites>

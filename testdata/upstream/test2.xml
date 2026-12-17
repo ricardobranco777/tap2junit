@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="1" errors="0" time="0.002">
+  <testsuite name="test2" tests="1" failures="1" errors="0" skipped="0" time="0.002">
+    <testcase name="1 - parallel/test-accessor-properties" classname="test2" time="0.001711">
+      <failure message="parallel/test-accessor-properties" type="fail">---
+duration_ms: 1.711
+severity: fail
+exitcode: 1
+stack: |-
+...</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

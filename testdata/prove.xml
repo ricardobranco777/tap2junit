@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="1" errors="0" time="0.000">
+  <testsuite name="prove" tests="3" failures="1" errors="0" skipped="0" time="0.000">
+    <testcase name="1 - use My::Module;" classname="prove" time="0.000000"></testcase>
+    <testcase name="2 - new() works" classname="prove" time="0.000000"></testcase>
+    <testcase name="3 - frobnicate() returns 42" classname="prove" time="0.000000">
+      <failure message="frobnicate() returns 42" type="fail"></failure>
+      <system-err>  Failed test 'frobnicate() returns 42'
+  at t/basic.t line 14.
+         got: '41'
+    expected: '42'
+Looks like you failed 1 test of 3.</system-err>
+    </testcase>
+    <system-out>t/basic.t .. 
+Dubious, test returned 1 (wstat 256, 0x100)
+Failed 1/3 subtests 
+Test Summary Report
+-------------------
+t/basic.t (Wstat: 256 Tests: 3 Failed: 1)
+  Failed test:  3
+  Non-zero exit status: 1
+Files=1, Tests=3,  0 wallclock secs ( 0.02 usr  0.00 sys +  0.03 cusr  0.00 csys =  0.05 CPU)
+Result: FAIL</system-out>
+  </testsuite>
+</testsuites>

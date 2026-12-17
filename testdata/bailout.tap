@@ -1,0 +1,6 @@
+TAP version 13
+1..5
+ok 1 - connects
+ok 2 - authenticates
+Bail out! database unreachable
+ok 3 - never counted

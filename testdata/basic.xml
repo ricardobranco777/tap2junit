@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" failures="2" errors="0" time="0.000">
+  <testsuite name="basic" tests="6" failures="2" errors="0" skipped="0" time="0.000">
+    <testcase name="1 - first passes" classname="basic" time="0.000000"></testcase>
+    <testcase name="2 - second passes" classname="basic" time="0.000000"></testcase>
+    <testcase name="3 - third fails" classname="basic" time="0.000000">
+      <failure message="third fails" type="fail"></failure>
+    </testcase>
+    <testcase name="4 - fourth passes" classname="basic" time="0.000000"></testcase>
+    <testcase name="5 - fifth fails" classname="basic" time="0.000000">
+      <failure message="fifth fails" type="fail"></failure>
+    </testcase>
+    <testcase name="6 - sixth passes" classname="basic" time="0.000000"></testcase>
+  </testsuite>
+</testsuites>

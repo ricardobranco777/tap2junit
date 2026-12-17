@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="0" errors="0" time="0.055">
+  <testsuite name="regress_nested_numbering" tests="4" failures="0" errors="0" skipped="0" time="0.055">
+    <testcase name="1 - System Configuration Required Tests" classname="regress_nested_numbering" time="0.003723">
+      <system-out>TODO passed unexpectedly: System Configuration Required Tests</system-out>
+    </testcase>
+    <testcase name="1 - System Configuration Optional Tests" classname="regress_nested_numbering / System Configuration Optional Tests" time="0.003268"></testcase>
+    <testcase name="1 - fileSize is too small" classname="regress_nested_numbering / Main Validation Tests / fileSize checks" time="0.020979"></testcase>
+    <testcase name="2 - fileSize is too large" classname="regress_nested_numbering / Main Validation Tests / fileSize checks" time="0.027138"></testcase>
+    <system-out>tests 3
+pass 2
+fail 0
+cancelled 0
+skipped 0
+todo 1
+duration_ms 81.1599</system-out>
+  </testsuite>
+</testsuites>

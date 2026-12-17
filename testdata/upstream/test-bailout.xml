@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="0" errors="1" time="0.000">
+  <testsuite name="test-bailout" tests="4" failures="0" errors="1" skipped="0" time="0.000">
+    <testcase name="1 - /MyTest/1" classname="test-bailout" time="0.000000"></testcase>
+    <testcase name="2 - /MyTest/2" classname="test-bailout" time="0.000000">
+      <system-out>My test 2 comments</system-out>
+    </testcase>
+    <testcase name="3 - /MyTest/3" classname="test-bailout" time="0.000000"></testcase>
+    <testcase name="Bail out!" classname="test-bailout" time="0.000000">
+      <error message="Fatal condition met which prevent to continue" type="bailout"></error>
+    </testcase>
+  </testsuite>
+</testsuites>

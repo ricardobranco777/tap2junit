@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="0" errors="1" time="0.000">
+  <testsuite name="plan_mismatch" tests="4" failures="0" errors="1" skipped="0" time="0.000">
+    <testcase name="1 - a" classname="plan_mismatch" time="0.000000"></testcase>
+    <testcase name="2 - b" classname="plan_mismatch" time="0.000000"></testcase>
+    <testcase name="3 - c" classname="plan_mismatch" time="0.000000"></testcase>
+    <testcase name="plan" classname="plan_mismatch" time="0.000000">
+      <error message="planned 5 tests, ran 3" type="plan"></error>
+    </testcase>
+  </testsuite>
+</testsuites>

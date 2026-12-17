@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="5" failures="1" errors="0" time="0.000">
+  <testsuite name="test-plan-at-end" tests="5" failures="1" errors="0" skipped="0" time="0.000">
+    <testcase name="1 - /MyTest/1" classname="test-plan-at-end" time="0.000000"></testcase>
+    <testcase name="2 - /MyTest/2" classname="test-plan-at-end" time="0.000000">
+      <system-out>My test 2 comments</system-out>
+    </testcase>
+    <testcase name="3 - /MyTest/3" classname="test-plan-at-end" time="0.000000"></testcase>
+    <testcase name="4 - /MyTest/3" classname="test-plan-at-end" time="0.000000">
+      <failure message="/MyTest/3" type="fail"></failure>
+    </testcase>
+    <testcase name="5 - /MyTest/4" classname="test-plan-at-end" time="0.000000"></testcase>
+  </testsuite>
+</testsuites>

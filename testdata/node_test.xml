@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" failures="1" errors="0" time="0.002">
+  <testsuite name="node_test" tests="6" failures="1" errors="0" skipped="1" time="0.002">
+    <testcase name="1 - adds numbers" classname="node_test / math" time="0.000612"></testcase>
+    <testcase name="2 - divides" classname="node_test / math" time="0.001204">
+      <failure message="Expected values to be strictly equal:&#xA;&#xA;1 !== 2" type="testCodeFailure">---
+duration_ms: 1.204
+failureType: 'testCodeFailure'
+error: |-
+  Expected values to be strictly equal:
+
+  1 !== 2
+
+code: 'ERR_ASSERTION'
+stack: |-
+  TestContext.&lt;anonymous&gt; (/work/math.test.js:9:12)
+  Test.runInAsyncScope (node:async_hooks:206:9)
+...</failure>
+    </testcase>
+    <testcase name="3 - skipped one" classname="node_test / math" time="0.000050">
+      <skipped></skipped>
+    </testcase>
+    <testcase name="1 - trims" classname="node_test / strings" time="0.000200"></testcase>
+    <testcase name="1 - leaf" classname="node_test / strings / deep" time="0.000100"></testcase>
+    <testcase name="3 - todo test" classname="node_test" time="0.000010">
+      <system-out>TODO passed unexpectedly: not ready</system-out>
+    </testcase>
+    <system-out>tests 4
+suites 2
+pass 3
+fail 1</system-out>
+  </testsuite>
+</testsuites>

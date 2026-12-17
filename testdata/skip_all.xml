@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" errors="0" time="0.000">
+  <testsuite name="skip_all" tests="1" failures="0" errors="0" skipped="1" time="0.000">
+    <testcase name="skip_all" classname="skip_all" time="0.000000">
+      <skipped message="no database available"></skipped>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,11 @@
+TAP version 13
+1..8
+ok 1 - plain
+ok 2 - skipped # SKIP no network
+not ok 3 - todo failing # TODO not implemented yet
+ok 4 - todo passing # TODO should fail
+# this one unexpectedly passes
+not ok 5 - skipped and failing # skip
+ok 6 - skipped in upper case # SKIPPED because
+not ok 7 - todo prefix # Todo: later
+ok 8 - escaped \# is not a directive

@@ -1,0 +1,24 @@
+TAP version 13
+1..5
+not ok 1 - message is a map
+  ---
+  message:
+    nested: true
+  ...
+not ok 2 - exitcode is a string
+  ---
+  exitcode: "1"
+  ...
+ok 3 - duration is a string
+  ---
+  duration_ms: "12.5"
+  ...
+ok 4 - duration is not a number
+  ---
+  duration_ms: fast
+  ...
+not ok 5 - severity is a list
+  ---
+  severity: [a, b]
+  message: still reported
+  ...

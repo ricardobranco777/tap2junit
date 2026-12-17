@@ -1,0 +1,8 @@
+TAP version 13
+1..6
+ok 1 - first passes
+ok 2 - second passes
+not ok 3 - third fails
+ok 4 - fourth passes
+not ok 5 - fifth fails
+ok 6 - sixth passes

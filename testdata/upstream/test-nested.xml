@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="5" failures="1" errors="0" time="0.006">
+  <testsuite name="test-nested" tests="5" failures="1" errors="0" skipped="0" time="0.006">
+    <testcase name="1 - top level 1" classname="test-nested / parent" time="0.000341"></testcase>
+    <testcase name="2 - top level 2" classname="test-nested / parent" time="0.000303"></testcase>
+    <testcase name="1 - nested 1" classname="test-nested / parent / nested" time="0.002368"></testcase>
+    <testcase name="2 - nested 2" classname="test-nested / parent / nested" time="0.002332">
+      <failure message="Promise resolution is still pending but the event loop has already resolved" type="cancelledByParent">---
+duration_ms: 2.332323873
+failureType: 'cancelledByParent'
+error: 'Promise resolution is still pending but the event loop has already resolved'
+code: 'ERR_TEST_FAILURE'
+stack: |-
+  process.emit (node:events:513:28)
+  &lt;anonymous&gt; (node:events:51:28)
+  &lt;anonymous&gt; (node:events:512:28)
+...</failure>
+    </testcase>
+    <testcase name="4 - top level 4" classname="test-nested / parent" time="0.000341"></testcase>
+    <system-out>tests 1</system-out>
+  </testsuite>
+</testsuites>

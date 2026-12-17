@@ -1,0 +1,43 @@
+TAP version 13
+1..6
+ok 1 async-hooks/test-crypto-randomBytes
+  ---
+  duration_ms: 2.551
+  ...
+ok 2 parallel/test-http-foo
+  ---
+  duration_ms: 3.272
+  ...
+not ok 3 parallel/test-http-same-map
+  ---
+  duration_ms: 4.339
+  severity: crashed
+  exitcode: -6
+  stack: |-
+    DebugPrint: 0xe1d05f8a219: [JS_OBJECT_TYPE]
+     - map: 0x14e5844ec739 <Map(HOLEY_ELEMENTS)> [FastProperties]
+     - prototype: 0x0e1d05f958c1 <Object map = 0x14e5844e9e51>
+  ...
+not ok 4 sequential/test-watch-mode-inspect # TODO : Fix flaky test
+  ---
+  duration_ms: 0.563
+  severity: flaky
+  exitcode: 1
+  stack: |-
+    [test] Connecting to a child Node process
+    TAP version 13
+    [err] (node:4256) ExperimentalWarning: Watch mode is an experimental feature
+  ...
+ok 5 sequential/test-util-debug # SKIP not supported on this platform
+  ---
+  duration_ms: 0
+  ...
+not ok 6 parallel/test-fail
+  ---
+  duration_ms: 120.98
+  severity: fail
+  exitcode: 1
+  stack: |-
+    AssertionError [ERR_ASSERTION]: boom
+        at Object.<anonymous> (/test/parallel/test-fail.js:3:1)
+  ...
