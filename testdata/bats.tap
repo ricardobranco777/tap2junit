@@ -1,0 +1,8 @@
+1..4
+ok 1 addition using bc
+ok 2 addition using dc # skip Dc not installed
+not ok 3 failing test
+# (in test file test.bats, line 12)
+#   `[ "$status" -eq 0 ]' failed
+ok 4 passing test with output
+# some output from the test

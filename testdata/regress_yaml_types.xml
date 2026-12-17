@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="5" failures="3" errors="0" time="0.013">
+  <testsuite name="regress_yaml_types" tests="5" failures="3" errors="0" skipped="0" time="0.013">
+    <testcase name="1 - message is a map" classname="regress_yaml_types" time="0.000000">
+      <failure message="message is a map" type="fail">---
+message:
+  nested: true
+...</failure>
+    </testcase>
+    <testcase name="2 - exitcode is a string" classname="regress_yaml_types" time="0.000000">
+      <failure message="exitcode is a string" type="fail">---
+exitcode: "1"
+...</failure>
+    </testcase>
+    <testcase name="3 - duration is a string" classname="regress_yaml_types" time="0.012500"></testcase>
+    <testcase name="4 - duration is not a number" classname="regress_yaml_types" time="0.000000"></testcase>
+    <testcase name="5 - severity is a list" classname="regress_yaml_types" time="0.000000">
+      <failure message="still reported" type="fail">---
+severity: [a, b]
+message: still reported
+...</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="0" errors="0" time="0.004">
+  <testsuite name="regress_tap_in_yaml" tests="4" failures="0" errors="0" skipped="1" time="0.004">
+    <testcase name="1 - sequential/test-tls-lookup" classname="regress_tap_in_yaml" time="0.000280"></testcase>
+    <testcase name="2 - sequential/test-util-debug" classname="regress_tap_in_yaml" time="0.001372"></testcase>
+    <testcase name="3 - sequential/test-watch-mode-inspect" classname="regress_tap_in_yaml" time="0.000563">
+      <skipped message="TODO: Fix flaky test"></skipped>
+    </testcase>
+    <testcase name="4 - sequential/test-worker-fshandles-open-close-on-termination" classname="regress_tap_in_yaml" time="0.001330"></testcase>
+  </testsuite>
+</testsuites>

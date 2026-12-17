@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="1" errors="0" time="0.000">
+  <testsuite name="garbage" tests="3" failures="1" errors="0" skipped="0" time="0.000">
+    <testcase name="1 - first" classname="garbage" time="0.000000"></testcase>
+    <testcase name="2 - second" classname="garbage" time="0.000000">
+      <failure message="second" type="fail"></failure>
+    </testcase>
+    <testcase name="3 - third" classname="garbage" time="0.000000">
+      <system-out>diagnostics at the end</system-out>
+    </testcase>
+    <system-out>Starting test run at 12:00
+==== environment ====
+PATH=/usr/bin
+compiling...
+warning: something looks odd
+some stray stdout from test 1
+    indented stray output
+Traceback (most recent call last):
+  File "x.py", line 1, in &lt;module&gt;
+Done. 3 tests in 0.1s</system-out>
+  </testsuite>
+</testsuites>

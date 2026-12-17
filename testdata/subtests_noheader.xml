@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="1" errors="0" time="0.000">
+  <testsuite name="subtests_noheader" tests="3" failures="1" errors="0" skipped="0" time="0.000">
+    <testcase name="1 - alpha" classname="subtests_noheader / first group" time="0.000000"></testcase>
+    <testcase name="2 - beta" classname="subtests_noheader / first group" time="0.000000"></testcase>
+    <testcase name="1 - gamma" classname="subtests_noheader / second group" time="0.000000">
+      <failure message="gamma" type="fail"></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,9 @@
+TAP version 13
+1..3
+ok 1 - /usr/home/iojs/build/workspace/node-test-linter/.eslintrc.js
+ok 2 - /usr/home/iojs/build/workspace/node-test-linter/lib/fs.js
+not ok 3 - /usr/home/iojs/build/workspace/node-test-linter/lib/net.js
+  ---
+  message: Unexpected var, use let or const instead.
+  severity: error
+  ...

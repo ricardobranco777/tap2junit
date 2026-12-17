@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="9" failures="1" errors="0" time="0.000">
+  <testsuite name="test4" tests="9" failures="1" errors="0" skipped="0" time="0.000">
+    <testcase name="1 - myplugin.module1.test1" classname="test4" time="0.000000"></testcase>
+    <testcase name="2 - myplugin.module1.test2" classname="test4" time="0.000000"></testcase>
+    <testcase name="3 - myplugin.module2.test1" classname="test4" time="0.000000"></testcase>
+    <testcase name="4 - myplugin.module2.test2" classname="test4" time="0.000000"></testcase>
+    <testcase name="5 - myplugin.module2.testSub.test1" classname="test4" time="0.000000"></testcase>
+    <testcase name="6 - myplugin.module2.testSub.test2" classname="test4" time="0.000000"></testcase>
+    <testcase name="7 - myplugin.test1" classname="test4" time="0.000000"></testcase>
+    <testcase name="8 - myplugin.test2" classname="test4" time="0.000000">
+      <failure message="myplugin.test2" type="fail"></failure>
+    </testcase>
+    <testcase name="9 - myplugin.test3" classname="test4" time="0.000000"></testcase>
+  </testsuite>
+</testsuites>

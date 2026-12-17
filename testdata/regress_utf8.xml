@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="1" errors="0" time="0.000">
+  <testsuite name="regress_utf8" tests="3" failures="1" errors="0" skipped="0" time="0.000">
+    <testcase name="1 - peer certificate CN: Ádám Lippai" classname="regress_utf8" time="0.000000">
+      <failure message="subject CN: Ádám" type="fail">---
+message: "subject CN: Ádám"
+...</failure>
+    </testcase>
+    <testcase name="2 - latin1 byte � in the middle" classname="regress_utf8" time="0.000000"></testcase>
+    <testcase name="3 - plain" classname="regress_utf8" time="0.000000"></testcase>
+  </testsuite>
+</testsuites>

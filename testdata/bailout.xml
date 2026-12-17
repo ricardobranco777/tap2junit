@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="0" errors="1" time="0.000">
+  <testsuite name="bailout" tests="3" failures="0" errors="1" skipped="0" time="0.000">
+    <testcase name="1 - connects" classname="bailout" time="0.000000"></testcase>
+    <testcase name="2 - authenticates" classname="bailout" time="0.000000"></testcase>
+    <testcase name="Bail out!" classname="bailout" time="0.000000">
+      <error message="database unreachable" type="bailout"></error>
+    </testcase>
+    <system-out>ok 3 - never counted</system-out>
+  </testsuite>
+</testsuites>

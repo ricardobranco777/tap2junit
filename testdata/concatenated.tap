@@ -1,0 +1,14 @@
+TAP version 13
+1..2
+ok 1 - /home/ws/a.js
+ok 2 - /home/ws/b.js
+TAP version 13
+1..1
+not ok 1 - /home/ws/c.js
+  ---
+  message: Unexpected var, use let or const instead.
+  severity: error
+  ...
+TAP version 13
+1..1
+ok 1 - /home/ws/d.js

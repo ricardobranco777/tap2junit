@@ -1,0 +1,20 @@
+TAP version 14
+ok 1 - setup
+    # Subtest: group one
+    ok 1 - a
+    not ok 2 - b
+      ---
+      message: b failed
+      ...
+    1..2
+not ok 2 - group one
+    # Subtest: group two
+    ok 1 - c
+        # Subtest: inner
+        ok 1 - d
+        ok 2 - e
+        1..2
+    ok 2 - inner
+    1..2
+ok 3 - group two
+1..3

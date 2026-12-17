@@ -1,0 +1,41 @@
+TAP version 13
+1..4
+ok 1 sequential/test-tls-lookup
+  ---
+  duration_ms: 0.280
+  ...
+ok 2 sequential/test-util-debug
+  ---
+  duration_ms: 1.372
+  ...
+not ok 3 sequential/test-watch-mode-inspect # TODO : Fix flaky test
+  ---
+  duration_ms: 0.563
+  severity: flaky
+  exitcode: 1
+  stack: |-
+    [test] Connecting to a child Node process
+    [test] Testing /json/list
+    TAP version 13
+    [err] (node:4256) ExperimentalWarning: Watch mode is an experimental feature and might change at any time
+    [err] (Use `node --trace-warnings ...` to show where the warning was created)
+    [err] 
+    [err] Debugger listening on ws://127.0.0.1:52502/c2ae588a-fe65-41a3-9637-ff096b34a11b
+    [err] For help, see: https://nodejs.org/en/docs/inspector
+    [err] 
+    [err] Debugger attached.
+    [err] 
+    [out] Restarting 'd:\\workspace\\node-test-binary-windows-js-suites\\node\\test\\fixtures\\watch-mode\\inspect.js'
+    [out] 
+    Error: read ECONNRESET
+        at TCP.onStreamRead (node:internal/stream_base_commons:217:20) {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+    1
+  ...
+ok 4 sequential/test-worker-fshandles-open-close-on-termination
+  ---
+  duration_ms: 1.33
+  ...

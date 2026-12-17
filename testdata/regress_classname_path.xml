@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="1" errors="0" time="0.000">
+  <testsuite name="regress_classname_path" tests="3" failures="1" errors="0" skipped="0" time="0.000">
+    <testcase name=".eslintrc.js" classname="usr.home.iojs.build.workspace.node-test-linter" time="0.000000"></testcase>
+    <testcase name="fs.js" classname="usr.home.iojs.build.workspace.node-test-linter.lib" time="0.000000"></testcase>
+    <testcase name="net.js" classname="usr.home.iojs.build.workspace.node-test-linter.lib" time="0.000000">
+      <failure message="Unexpected var, use let or const instead." type="error">---
+message: Unexpected var, use let or const instead.
+severity: error
+...</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="1" errors="0" time="0.000">
+  <testsuite name="bats" tests="4" failures="1" errors="0" skipped="1" time="0.000">
+    <testcase name="1 - addition using bc" classname="bats" time="0.000000"></testcase>
+    <testcase name="2 - addition using dc" classname="bats" time="0.000000">
+      <skipped message="Dc not installed"></skipped>
+    </testcase>
+    <testcase name="3 - failing test" classname="bats" time="0.000000">
+      <failure message="failing test" type="fail"></failure>
+      <system-err>(in test file test.bats, line 12)
+  `[ "$status" -eq 0 ]' failed</system-err>
+    </testcase>
+    <testcase name="4 - passing test with output" classname="bats" time="0.000000">
+      <system-out>some output from the test</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>
