@@ -103,12 +103,3 @@ output differs in places (names, TODO handling, subtests, no aborts); see
 
 Everything that is partly supported or lost in the conversion is listed in
 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
-
-## Releasing
-
-Tag `vX.Y.Z` on `master` and push the tag. `tap2junit -version` reads
-the version from the build information.
-
-## Licence
-
-BSD 2-Clause. The files in `testdata/upstream/` are from nodejs/tap2junit (Apache-2.0).
