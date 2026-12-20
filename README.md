@@ -90,7 +90,7 @@ root package, which ties them together. See [pkg.go.dev](https://pkg.go.dev/gith
 |---|---|
 | Input | One `<testsuite>` |
 | `ok 1 - desc` | `<testcase name="1 - desc">` |
-| `not ok` | `<failure>`; YAML block is the body |
+| `not ok` | `<failure>`; the YAML block is the body, or the comments that follow the test if there is none |
 | Crashed (`exitcode < 0`, `severity: crashed`) | `<error type="crashed">` |
 | `# SKIP reason` | `<skipped message="reason">` |
 | `not ok # TODO reason` | `<skipped message="TODO: reason">` (a failure with `-todo-failure`) |
@@ -99,7 +99,7 @@ root package, which ties them together. See [pkg.go.dev](https://pkg.go.dev/gith
 | `Bail out!` | Error testcase `Bail out!` |
 | Missing or wrong plan | Error testcase `plan` |
 | `1..0 # SKIP` | One skipped testcase |
-| Comments, unknown lines | `<system-out>` |
+| Comments, unknown lines | `<system-out>` (the comments of a failing test are its `<failure>` body) |
 | Other parser problems | `<system-err>` |
 
 ## Migrating from nodejs/tap2junit

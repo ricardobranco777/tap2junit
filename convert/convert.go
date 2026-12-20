@@ -260,10 +260,18 @@ func (c *converter) testcase(sb *suiteBuilder, classPath []string, tp *tap.TestP
 		if msg == "" {
 			msg = "failed"
 		}
+		// The body is the YAML block. Plain TAP has none, so the comments that follow
+		// the "not ok" line (a traceback, for example) are the details of the failure
+		// and become the body, which is where JUnit viewers show them. With a YAML
+		// block, the comments stay in <system-err>.
+		body := tp.YAMLRaw
+		if body == "" {
+			body, comments = comments, ""
+		}
 		if crashed(tp.YAML) {
-			tc.Error = &junit.Result{Message: msg, Type: "crashed", Body: tp.YAMLRaw}
+			tc.Error = &junit.Result{Message: msg, Type: "crashed", Body: body}
 		} else {
-			tc.Failure = &junit.Result{Message: msg, Type: firstString(tp.YAML, "fail", "severity", "failureType"), Body: tp.YAMLRaw}
+			tc.Failure = &junit.Result{Message: msg, Type: firstString(tp.YAML, "fail", "severity", "failureType"), Body: body}
 		}
 		n.bad = 1
 		tc.SystemErr = comments

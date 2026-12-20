@@ -4,12 +4,11 @@
     <testcase name="1 - use My::Module;" classname="prove" time="0.000000"></testcase>
     <testcase name="2 - new() works" classname="prove" time="0.000000"></testcase>
     <testcase name="3 - frobnicate() returns 42" classname="prove" time="0.000000">
-      <failure message="frobnicate() returns 42" type="fail"></failure>
-      <system-err>  Failed test 'frobnicate() returns 42'
+      <failure message="frobnicate() returns 42" type="fail">  Failed test 'frobnicate() returns 42'
   at t/basic.t line 14.
          got: '41'
     expected: '42'
-Looks like you failed 1 test of 3.</system-err>
+Looks like you failed 1 test of 3.</failure>
     </testcase>
     <system-out>t/basic.t .. 
 Dubious, test returned 1 (wstat 256, 0x100)

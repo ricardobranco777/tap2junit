@@ -6,9 +6,8 @@
       <skipped message="Dc not installed"></skipped>
     </testcase>
     <testcase name="3 - failing test" classname="bats" time="0.000000">
-      <failure message="failing test" type="fail"></failure>
-      <system-err>(in test file test.bats, line 12)
-  `[ "$status" -eq 0 ]' failed</system-err>
+      <failure message="failing test" type="fail">(in test file test.bats, line 12)
+  `[ "$status" -eq 0 ]' failed</failure>
     </testcase>
     <testcase name="4 - passing test with output" classname="bats" time="0.000000">
       <system-out>some output from the test</system-out>

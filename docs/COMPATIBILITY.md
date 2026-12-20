@@ -105,7 +105,7 @@ Azure DevOps and CircleCI.
 | `<testsuites>` | `tests`, `failures`, `errors`, `time`. There is no `skipped` attribute (the schema doesn't allow one here), and no `name`. |
 | `<testsuite>` | `name`, `tests`, `failures`, `errors`, `skipped`, `time`; `timestamp` and `hostname` only with `-timestamp`; `package` only with `-package`. Contains testcases, then `<system-out>` and `<system-err>` if they have content. |
 | `<testcase>` | `name`, `classname`, `time` (always written; `0.000000` if unknown). Contains one of `<skipped>`, `<failure>`, `<error>` or nothing, then `<system-out>` and `<system-err>` if they have content. |
-| `<failure>`, `<error>`, `<skipped>` | `message` and `type` (when not empty). `<failure>` and `<error>` have the full YAML block as their text. |
+| `<failure>`, `<error>`, `<skipped>` | `message` and `type` (when not empty). `<failure>` and `<error>` have the full YAML block as their text. A failing test without a YAML block has the comments that follow it as their text instead (see section 4). |
 
 Times: `<testsuite>` and `<testsuites>` have 3 decimals (that's the schema's limit),
 `<testcase>` has 6. The sum of the testcase times is computed from the unrounded values and
@@ -243,6 +243,14 @@ for it; this tool writes 1, with the embedded text in the failure body.
 **Comments are text, not a Python list.** nodejs/tap2junit writes
 `<system-err>['# Subtest: top level 4']</system-err>`. Here comments are joined with
 newlines and have the `# ` removed.
+
+**The comments of a failing test are the failure body.** JUnit viewers show the text of
+`<failure>` as the details of a failure, and some of them (openQA, for example) show nothing
+else. Plain TAP has no YAML block, so the comments after a `not ok` line, like a traceback,
+are written as the text of `<failure>` and are not repeated in `<system-err>`. With a YAML
+block, the block is the text and the comments are in `<system-err>`. Comments of passing and
+skipped tests are in `<system-out>`, as before. nodejs/tap2junit writes the comments of a
+failing test to `<system-err>` only.
 
 **Only `crashed` tests are errors, and the type is explicit.** As in nodejs/tap2junit, a
 negative `exitcode` or `severity: crashed` gives `<error>`. Here the `type` is `crashed`;

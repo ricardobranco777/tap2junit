@@ -8,9 +8,8 @@
       <skipped message="offset=0x00010090 initial_value=0x00000000 read_value=0xdeadbeef"></skipped>
     </testcase>
     <testcase name="3 - regtest.csr-fail" classname="regress_trailing_space" time="0.000000">
-      <failure message="regtest.csr-fail" type="fail"></failure>
-      <system-err>comment
-offset=0x00010090 initial_value=0x00000000 read_value=0xdeadbeef</system-err>
+      <failure message="regtest.csr-fail" type="fail">comment
+offset=0x00010090 initial_value=0x00000000 read_value=0xdeadbeef</failure>
     </testcase>
     <system-out>Start Read Registers on c5:00.0[0]
 OFFSET     READ_VALUE  EXP_VALUE [bank/reg_name]</system-out>

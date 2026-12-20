@@ -286,11 +286,44 @@ not ok 3 - c
 	}
 }
 
+// The text of <failure> is where JUnit viewers show the details of a failure.
+func TestFailureBodyFromComments(t *testing.T) {
+	// Plain TAP: the comments are the body, and are not repeated in system-err.
+	cs := cases(t, conv(t, "1..1\nnot ok 1 - a\n# Traceback:\n#   File x, line 2\n", Options{}))
+	if cs[0].Failure == nil || cs[0].Failure.Body != "Traceback:\n  File x, line 2" || cs[0].SystemErr != "" || cs[0].SystemOut != "" {
+		t.Errorf("plain: %+v err %q out %q", cs[0].Failure, cs[0].SystemErr, cs[0].SystemOut)
+	}
+
+	// With a YAML block, the block is the body and the comments stay in system-err.
+	cs = cases(t, conv(t, "1..1\nnot ok 1 - a\n  ---\n  message: boom\n  ...\n# note\n", Options{}))
+	if cs[0].Failure == nil || !strings.Contains(cs[0].Failure.Body, "message: boom") || strings.Contains(cs[0].Failure.Body, "note") || cs[0].SystemErr != "note" {
+		t.Errorf("yaml: %+v err %q", cs[0].Failure, cs[0].SystemErr)
+	}
+
+	// A crashed test is an error and follows the same rule.
+	cs = cases(t, conv(t, "1..1\nnot ok 1 - a\n  ---\n  severity: crashed\n  ...\n# note\n", Options{}))
+	if cs[0].Error == nil || !strings.Contains(cs[0].Error.Body, "severity: crashed") || cs[0].SystemErr != "note" {
+		t.Errorf("crashed: %+v err %q", cs[0].Error, cs[0].SystemErr)
+	}
+
+	// No comments, no body.
+	cs = cases(t, conv(t, "1..1\nnot ok 1 - a\n", Options{}))
+	if cs[0].Failure == nil || cs[0].Failure.Body != "" {
+		t.Errorf("empty: %+v", cs[0].Failure)
+	}
+
+	// Comments of passing tests are still in system-out.
+	cs = cases(t, conv(t, "1..1\nok 1 - a\n# note\n", Options{}))
+	if cs[0].SystemOut != "note" || cs[0].SystemErr != "" {
+		t.Errorf("passing: out %q err %q", cs[0].SystemOut, cs[0].SystemErr)
+	}
+}
+
 func TestRule3Comments(t *testing.T) {
 	in := "1..3\nnot ok 1 - a\n# c1\n# c2\nok 2 - b\n# note\nok 3 - c # SKIP why\n# skipped note\n"
 	cs := cases(t, conv(t, in, Options{}))
-	if cs[0].SystemErr != "c1\nc2" || cs[0].SystemOut != "" {
-		t.Errorf("failed test: out %q err %q", cs[0].SystemOut, cs[0].SystemErr)
+	if cs[0].Failure == nil || cs[0].Failure.Body != "c1\nc2" || cs[0].SystemOut != "" || cs[0].SystemErr != "" {
+		t.Errorf("failed test: %+v out %q err %q", cs[0].Failure, cs[0].SystemOut, cs[0].SystemErr)
 	}
 	if cs[1].SystemOut != "note" || cs[1].SystemErr != "" {
 		t.Errorf("passed test: out %q err %q", cs[1].SystemOut, cs[1].SystemErr)

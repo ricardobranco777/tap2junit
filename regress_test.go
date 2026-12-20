@@ -76,7 +76,11 @@ func TestRegressTrailingSpace(t *testing.T) {
 			}
 		}
 	}
-	if cs[2].SystemErr != "comment\noffset=0x00010090 initial_value=0x00000000 read_value=0xdeadbeef" {
+	// The comments of a failing test without a YAML block are the failure body.
+	if cs[2].Failure == nil || cs[2].Failure.Body != "comment\noffset=0x00010090 initial_value=0x00000000 read_value=0xdeadbeef" {
+		t.Errorf("failure of the failing test: %+v", cs[2].Failure)
+	}
+	if cs[2].SystemErr != "" {
 		t.Errorf("system-err of the failing test: %q", cs[2].SystemErr)
 	}
 	if cs[1].Skipped == nil || !strings.HasPrefix(cs[1].Skipped.Message, "offset=") {
