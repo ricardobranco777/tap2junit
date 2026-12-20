@@ -44,7 +44,7 @@ type Options struct {
 
 // Input is one TAP input (usually a file) and the documents parsed from it.
 type Input struct {
-	// Name is the suite name: the input path as given, without its extension, or "stdin".
+	// Name is the suite name: the base name of the input path without its extension, or "stdin".
 	Name string
 	// Docs comes from tap.Parse; there are several if streams were concatenated.
 	Docs []*tap.Document

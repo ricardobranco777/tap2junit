@@ -78,7 +78,7 @@ it is missing.
 - XML text goes through `junit/wire.go` for minimal escaping and sanitising; don't marshal
   the public types directly.
 - Output must be byte-for-byte stable across platforms.
-- The default suite name is the input path as given, minus its extension, or `stdin`.
+- The default suite name is the base name of the input path, minus its extension, or `stdin`.
 
 ## Shell notes
 

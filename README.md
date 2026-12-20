@@ -35,7 +35,7 @@ no file, or with `-`, the input is standard input.
 | `-i`, `-input FILE` | Input file; may be repeated; same as a positional file. |
 | `-o`, `-output PATH` | Output file (default: standard output). Written atomically. |
 | `-c`, `-compact` | Don't indent the XML. |
-| `-n`, `-name NAME` | Suite name (only with a single input). Default: the input path without its extension, or `stdin`. |
+| `-n`, `-name NAME` | Suite name (only with a single input). Default: the base name of the input without its extension, or `stdin`. |
 | `-p`, `-package NAME` | Set the `package` attribute of each testsuite. |
 | `-classname NAME` | Classname of the testcases. |
 | `-classname-from-path` | Split path-like descriptions (`/a/b/1`) into classname and name. |

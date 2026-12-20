@@ -256,6 +256,12 @@ attribute (which comes from its Python library) isn't written.
 **Suite times have 3 decimals, test times 6.** nodejs/tap2junit writes whatever floating
 point number comes out of its arithmetic, for example `1.1381459999999999` (`test3.xml`).
 
+**The default suite name is the base name.** nodejs/tap2junit uses the input path as given
+without its extension (`os.path.splitext(in_file.name)[0]`), so `dir/test.tap` gives a suite
+called `dir/test`. This tool uses only the base name, `test`. A path in a suite name depends
+on where the tool was run from. Two inputs with the same base name in different directories
+get the same suite name; use `-name` (single input) or rename the files if that matters.
+
 **More input is accepted.** TAP 14 and its subtests, pragmas, `Bail out!` in any case,
 concatenated streams even after a bail out, escapes in directives, non-UTF-8 input.
 

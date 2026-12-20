@@ -253,13 +253,13 @@ func (c *config) options() (convert.Options, junit.WriteOptions, error) {
 	return opts, wopts, nil
 }
 
-// suiteName is the default suite name for an input: its path as given, without the
-// extension (like nodejs/tap2junit), or "stdin".
+// suiteName is the default suite name for an input: the base name of its path without
+// the extension, or "stdin".
 func suiteName(path string) string {
 	if path == "-" {
 		return "stdin"
 	}
-	return strings.TrimSuffix(path, filepath.Ext(path))
+	return strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
 }
 
 // readInput parses one input. With passthrough, everything read is also copied to

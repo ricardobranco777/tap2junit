@@ -76,23 +76,47 @@ func TestSeveralFiles(t *testing.T) {
 		}
 		return names
 	}
-	strip := func(s string) string { return strings.TrimSuffix(s, ".tap") }
-
 	r := do(t, "", p["a.tap"], p["b.tap"])
-	if got := suites(r.out); len(got) != 2 || got[0] != strip(p["a.tap"]) || got[1] != strip(p["b.tap"]) {
+	if got := suites(r.out); len(got) != 2 || got[0] != "a" || got[1] != "b" {
 		t.Errorf("positional: %q", got)
 	}
 	r = do(t, "", "-i", p["b.tap"], "-i", p["a.tap"])
-	if got := suites(r.out); len(got) != 2 || got[0] != strip(p["b.tap"]) || got[1] != strip(p["a.tap"]) {
+	if got := suites(r.out); len(got) != 2 || got[0] != "b" || got[1] != "a" {
 		t.Errorf("repeated -i keeps the order: %q", got)
 	}
 	// Inputs from -i come first, then the positional ones, wherever the flags are.
 	r = do(t, "", p["c.tap"], "-i", p["a.tap"], p["b.tap"])
-	if got := suites(r.out); len(got) != 3 || got[0] != strip(p["a.tap"]) || got[1] != strip(p["c.tap"]) || got[2] != strip(p["b.tap"]) {
+	if got := suites(r.out); len(got) != 3 || got[0] != "a" || got[1] != "c" || got[2] != "b" {
 		t.Errorf("mixed: %q", got)
 	}
 	if !strings.Contains(r.out, `<testsuites tests="6" failures="1"`) {
 		t.Errorf("root totals:\n%s", r.out)
+	}
+}
+
+func TestSuiteNameIsBaseName(t *testing.T) {
+	p := write(t, map[string]string{"x.sh.tap": passing, "results": passing})
+	sub := filepath.Join(t.TempDir(), "dir", "sub")
+	if err := os.MkdirAll(sub, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	nested := filepath.Join(sub, "test.tap")
+	if err := os.WriteFile(nested, []byte(passing), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for path, want := range map[string]string{
+		nested:        "test",
+		p["x.sh.tap"]: "x.sh",
+		p["results"]:  "results",
+	} {
+		r := do(t, "", path)
+		if r.code != 0 || !strings.Contains(r.out, `<testsuite name="`+want+`" tests="2"`) {
+			t.Errorf("%s: want suite %q:\n%+v", path, want, r)
+		}
+	}
+	r := do(t, "", "-name", "custom", nested)
+	if r.code != 0 || !strings.Contains(r.out, `<testsuite name="custom" tests="2"`) {
+		t.Errorf("-name must win: %+v", r)
 	}
 }
 
