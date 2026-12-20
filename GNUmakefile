@@ -2,6 +2,9 @@
 
 GO       ?= go
 FUZZTIME ?= 30s
+VERSION   ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+PLATFORMS ?= linux/amd64 linux/arm64 linux/ppc64le linux/s390x
+DISTDIR   ?= dist
 
 PREFIX  ?= /usr/local
 BINDIR  ?= $(PREFIX)/bin
@@ -9,7 +12,7 @@ INSTALL ?= install
 
 .DEFAULT_GOAL := all
 
-.PHONY: all build install uninstall fmt fmt-check vet lint tidy-check test test-strict update fuzz vulncheck check clean help
+.PHONY: all build install uninstall fmt fmt-check vet lint tidy-check test test-strict update fuzz vulncheck check dist clean help
 
 all: build ## Same as build
 
@@ -56,8 +59,20 @@ vulncheck: ## Run govulncheck
 
 check: fmt-check vet lint tidy-check test-strict ## Everything CI runs, except fuzz and vulncheck
 
+dist: ## Build static release binaries and SHA256SUMS into $(DISTDIR) (PLATFORMS, VERSION)
+	$(RM) -r $(DISTDIR)
+	mkdir -p $(DISTDIR)
+	for p in $(PLATFORMS); do \
+		os=$${p%/*}; arch=$${p#*/}; \
+		echo "building $(DISTDIR)/tap2junit-$$os-$$arch"; \
+		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch $(GO) build -trimpath \
+			-ldflags "-s -w -buildid= -X main.version=$(VERSION)" \
+			-o $(DISTDIR)/tap2junit-$$os-$$arch ./cmd/tap2junit || exit 1; \
+	done
+	cd $(DISTDIR) && sha256sum tap2junit-* > SHA256SUMS
+
 clean: ## Remove build output
-	$(RM) tap2junit
+	$(RM) -r tap2junit $(DISTDIR)
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "%-12s %s\n", $$1, $$2}'

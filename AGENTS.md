@@ -30,6 +30,7 @@ make test         # go test -race ./...
 make update       # rewrite golden files, then review the diff by eye
 make fuzz         # FuzzParse and FuzzConvert, FUZZTIME=30s by default
 make vulncheck    # govulncheck
+make dist         # static linux binaries and SHA256SUMS in ./dist (VERSION, PLATFORMS)
 ```
 
 Fix linter findings rather than disabling linters (config is in `.golangci.yml`).
@@ -48,8 +49,9 @@ it is missing.
 - **Every Go file** starts with `// SPDX-License-Identifier: BSD-2-Clause` and a blank line.
 - **Doc comments** are required on all exported identifiers (a test enforces it).
 - **ASCII punctuation** in docs and comments: use `...`, `-`, `to`, not `…`, em dashes or arrows.
-- **No prebuilt binaries or release tooling.** A release is a `vX.Y.Z` tag; install is
-  `go install`.
+- **Releases:** a release is a `vX.Y.Z` tag. Pushing it runs
+  `.github/workflows/release.yml`, which runs `make dist` and publishes the linux binaries
+  and `SHA256SUMS`. No GoReleaser or other release tools or third-party actions.
 
 ## Behaviour changes need docs and tests
 

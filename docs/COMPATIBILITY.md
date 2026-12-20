@@ -318,7 +318,6 @@ plan problems of a subtest, with the default `flatten`, go to `<system-err>`.
 | Configuration files | Every option is a flag. |
 | Coloured terminal output | The tool only writes XML, and removes colour from the input. |
 | Network access | Nothing is ever downloaded or sent. |
-| Prebuilt binaries (GoReleaser, release workflow, GitHub Release assets) | Not wanted for now. Install with `go install`. |
 | Distribution packages (Homebrew, deb/rpm, AUR), container images, signed releases | Could come later. |
 | Enforcing pragmas | They're recorded only (section 1). |
 | Splitting classnames on `.` | It mangles ordinary descriptions; only `/` is supported, with `-classname-from-path`. |

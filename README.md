@@ -16,7 +16,16 @@ malformed TAP: it reports what it found wrong inside the XML.
 go install github.com/ricardobranco777/tap2junit/cmd/tap2junit@latest
 ```
 
-There are no prebuilt binaries.
+Each release has static linux binaries for amd64, arm64, ppc64le and s390x, plus a
+`SHA256SUMS` file. Replace `vX.Y.Z` with a release tag:
+
+```sh
+curl -fsSL -o tap2junit https://github.com/ricardobranco777/tap2junit/releases/download/vX.Y.Z/tap2junit-linux-amd64
+chmod +x tap2junit
+
+# To verify, download the binary under its release name, next to SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+```
 
 ## Usage
 
